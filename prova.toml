@@ -9,13 +9,11 @@ proofs = ["proofs"]
 [profiles.ci]
 format = "json"
 
-# Infrastructure packages pinned to released tags; `p6m` is the org standards suite (released v1;
-# the ratchet: spec bumps move the v1 tag and the fleet answers).
+# Infrastructure packages pinned to released tags. `p6m`, the org standards suite, rides its
+# floating `v1` tag: a standards release moves `v1`, and the fleet answers on its next run (CI
+# passes `-U`, so a warm cache refetches the moved tag). The suite's `p6m-pin` reminder stays silent
+# while the pin is a released tag.
 [dependencies]
 postgres = "prova-rs/prova-postgres@v1"
 mysql    = "prova-rs/prova-mysql@v1"
-# `p6m` rides the standards suite's floating `v1` tag: a standards release moves `v1`, and the
-# fleet answers on its next run (CI passes `-U`, so a warm cache refetches the moved tag). The
-# YP6M-3372 window, when this pin rode the `dev` branch, is closed; the suite's `p6m-pin` reminder
-# stays silent while the pin is a released tag.
 p6m      = { git = "https://github.com/p6m-archetypes/prova-p6m-standards", tag = "v1" }
